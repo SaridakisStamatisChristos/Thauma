@@ -103,10 +103,32 @@ const facts = {
       while (i < 5e6 + 20000 && t[i] === t[i - p]) i++;
       assert(i < 5e6 + 20000, `it repeats every ${p}`);
     }
+    // The steps of WHY.md. A turn is right (1) when 2 divides n an even number of times.
+    for (let n = 1; n < N; n++) {
+      let twos = 0;
+      for (let m = n; m % 2 === 0; m /= 2) twos++;
+      if (t[n] !== (twos % 2 ? 3 : 1)) assert.fail(`turn ${n}`);
+    }
+    // From either resting place, sixteen strokes lead back to one of the two.
+    const all = new Set();
+    for (const [x0, y0, way0] of [[0, -1, 0], [0, 1, 2]]) for (const end of [1, 3]) {
+      let x = x0, y = y0, way = way0;
+      all.add(`${x},${y}`);
+      for (let k = 1; k <= 16; k++) {
+        way = (way + (k < 16 ? t[k] : end)) % 4;
+        x += [0, 1, 0, -1][way];
+        y += [-1, 0, 1, 0][way];
+        all.add(`${x},${y}`);
+      }
+      const stays = end === 3;
+      assert.deepEqual([x, y, way], stays ? [x0, y0, way0] : [0, -y0, 2 - way0]);
+    }
+    all.add("0,0");
+    assert.equal(all.size, 13);
     const free = WORLDS.pen((last, half) => last + 2 * half + 1, chance(1));
     run(free, 1e5);
     assert(Math.abs(free.x.at(-1)) + Math.abs(free.y.at(-1)) > 1e4);
-    return "13 points, never more than 2 from the start, no repeat shorter than 3000, in ten million strokes";
+    return "13 points, never more than 2 from the start, in ten million strokes; the four routes of WHY.md hold";
   },
   "The Nearest Stranger"() {
     const w = make("The Nearest Stranger"), since = new Map(), lives = [];

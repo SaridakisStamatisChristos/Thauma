@@ -15,7 +15,7 @@ what I thought it would do. Then I committed that, and only then ran them.
 | Sine of the Neighbours | symmetry that breaks before step 200: **right** | it breaks at step 86 |
 | All but One | a boring diamond: **wrong** | the 37th grain never comes to rest |
 | No Going Back | freezes: **wrong** | never does, once there is a third colour |
-| Half Remembered | a dragon curve: **wrong** | thirteen points, and I do not know why |
+| Half Remembered | a dragon curve: **wrong** | thirteen points forever, and [now I know why](WHY.md) |
 | The Nearest Stranger | dancing couples: **half right** | the couples were a coincidence |
 | Keep Your Friend on the Left | rings that grow: **right** | they do |
 
@@ -36,7 +36,8 @@ on the page beside its world, and you can change it there and see what happens.
   about half a minute.
 
 "Forever" means that the world was seen to repeat exactly (How Long Was I Away, All
-but One) or that it follows from the law (the trunk of the tree). Otherwise I say
+but One) or that it follows from the law (the trunk of the tree, and Half Remembered,
+which has a proof). Otherwise I say
 how long I watched.
 
 Two things about the ground, not the laws, changed after the first commit. The row
@@ -50,6 +51,7 @@ otherwise be shown.
 - `worlds.js`: where the laws live, and who is asked in what order
 - `page.js`, `style.css`, `index.html`: the page
 - `check.js`: the facts, checked
+- `WHY.md`: why the pen never gets out
 - `font/`: GFS Didot, from the Greek Font Society, under the Open Font License
 
 ## The name

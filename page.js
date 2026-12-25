@@ -296,6 +296,12 @@ function open(law) {
   $("guess").textContent = law.guess;
   $("verdict").textContent = law.verdict;
   $("truth").textContent = law.truth;
+  if (law.kind === "pen") {
+    const a = document.createElement("a");
+    a.href = "https://github.com/SaridakisStamatisChristos/Thauma/blob/main/WHY.md";
+    a.textContent = "Here is the proof.";
+    $("truth").append(" ", a);
+  }
   $("after").hidden = true;
   $("tellme").hidden = false;
   $("trouble").textContent = "";
