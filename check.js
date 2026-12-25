@@ -1,5 +1,6 @@
 // Runs every law and checks the facts told in laws.js. Takes a minute or so.
 //     node check.js
+//     node check.js --long     also follows The Last Colour to its end, a couple of minutes more
 const assert = require("assert");
 const { LAWS } = require("./laws.js");
 const { WORLDS, chance } = require("./worlds.js");
@@ -154,7 +155,40 @@ const facts = {
     const two = run(recolour(2), 100), three = run(recolour(3), 3000);
     assert.equal(two.changes, 0);
     assert(three.changes / n > 0.1);
-    return `${(100 * w.changes / n).toFixed(0)}% still change at round 10000; two colours stop, three do not`;
+    // No Past: nobody ever changes, unless they are given something to remember.
+    const past = WORLDS.crowd(foundIn("No Going Back", "No Past"), chance(1)), before = past.mine.join();
+    run(past, 1000);
+    assert.equal(past.mine.join(), before);
+    const r = chance(51);
+    past.last.forEach((_, i) => { past.last[i] = (past.mine[i] + 1 + Math.floor(r() * 6)) % 7; });
+    run(past, 1000);
+    assert(past.changes / n > 0.03);
+    // The Last Colour: the first half never happens, and lost colours stay lost.
+    const copy = foundIn("No Going Back", "The Last Colour");
+    const colours = (w) => new Set(w.mine);
+    const watched = (seed, size) => WORLDS.crowd((mine, last, theirs) => {
+      if (mine === last) assert.fail("it happened");
+      return copy(mine, last, theirs);
+    }, chance(seed), size);
+    for (let seed = 1; seed <= 5; seed++) {
+      const small = watched(seed, 30);
+      for (let left = colours(small); left.size > 1;) {
+        small.step();
+        const now = colours(small);
+        assert([...now].every((c) => left.has(c)));
+        left = now;
+      }
+    }
+    let ending = "small crowds end in one colour";
+    if (process.argv.includes("--long")) {      // the crowd on the page, to the end
+      const crowd = watched(1);
+      run(crowd, 70000);
+      assert.equal(colours(crowd).size, 2);
+      run(crowd, 500);
+      assert.deepEqual([...colours(crowd)], [2]);
+      ending = "the crowd on the page is all yellow by round 70500";
+    }
+    return `${(100 * w.changes / n).toFixed(0)}% still change at round 10000; two colours stop, three do not. No Past: nobody changes. The Last Colour: ${ending}`;
   },
   "Half Remembered"() {
     const law = LAWS.find((l) => l.name === "Half Remembered").law, N = 1e7;

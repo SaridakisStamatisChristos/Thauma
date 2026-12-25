@@ -84,6 +84,20 @@ the colours change gently, which stops that.
   grain on. A tower three tiles wide grows north, one floor for every 33 grains, forever.
   It is the only one of the three in which every grain finds a place to rest.
 
+**Stamatis**, an eighth and a ninth time, both in No Going Back:
+
+- **No Past**, `theirs === last ? theirs : mine`. You may only go back, but nobody has
+  worn anything before, so nobody ever changes. I had guessed that my own law would freeze.
+  This one does.
+- **The Last Colour**, `mine === last ? mine : theirs`. The first half never happens, so
+  everyone copies whoever they ask. This is known as the *voter model*. Colours die out one
+  by one, and in the crowd on the page only yellow is left some time between rounds 70,000
+  and 70,500. He saw that before my own run got there.
+
+![Five moments of one crowd: seven colours in small specks, then in growing patches, then only yellow and blue](colours.png)
+
+*The same crowd after 10, 100, 1,000, 10,000 and 30,000 rounds.*
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

@@ -89,6 +89,17 @@ const LAWS = [
     guess: "It will freeze. Where two colours meet, each crossing spends itself, and soon everyone who could change would have to go back. A still patchwork of small patches, silent within a few hundred rounds.",
     verdict: "Wrong",
     truth: "It never freezes. After ten thousand rounds, more than a quarter of the crowd still changes colour every round. My argument was correct for two colours: then everything stops within a hundred rounds. With a third colour there is always another way to change, and that is enough to keep everyone moving for as long as I have watched.",
+    found: [{
+      by: "Stamatis",
+      name: "No Past",
+      law: (mine, last, theirs) => theirs === last ? theirs : mine,
+      truth: "He swapped the two answers. Now the colour you wore last is the only one you may take. But at the start nobody has worn anything before, so there is nothing to go back to. To change you need a past, and the only way to get a past is to change. Nobody ever moves. I had guessed that my own law would freeze. It didn't, but his does, from the first moment.",
+    }, {
+      by: "Stamatis",
+      name: "The Last Colour",
+      law: (mine, last, theirs) => mine === last ? mine : theirs,
+      truth: "The colour you wore last is never the one you wear now, so the first half of this law never happens. What is left is: become whoever you ask, and remember nothing. A colour that dies out can't come back, because nobody is left to copy it from. So they go one by one, until there is only one. In this crowd it is yellow, some time after round 70,000. Stamatis saw it before I did. Yellow did nothing to deserve it, and another beginning may crown another colour. Move Speed all the way to the right, and be patient.",
+    }],
   },
   {
     name: "Half Remembered",
