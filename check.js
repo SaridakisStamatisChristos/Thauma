@@ -303,7 +303,40 @@ const facts = {
       });
     }
     assert(pairs && big);
-    return `${big} larger rings kept growing; ${pairs} rings of two ended about four steps apart`;
+    const title = "Keep Your Friend on the Left";
+    // Footprints: everyone one step behind their friend, and the room repeats.
+    const dance = run(WORLDS.friends(foundIn(title, "Footprints"), chance(1)), 600);
+    const middle = (r) => [r.x, r.y].map((v) => v.reduce((a, b) => a + b) / v.length);
+    const behind = (r, i) => Math.hypot(r.x[i] - r.x[r.friend[i]], r.y[i] - r.y[r.friend[i]]);
+    const pair = ringsOf(dance.friend).find((r) => r.length === 2);
+    dance.friend.forEach((_, i) => assert(pair.includes(i) ? behind(dance, i) < 1 : Math.abs(behind(dance, i) - 1) < 0.01));
+    run(dance, 99400);
+    const x = dance.x.slice(), y = dance.y.slice();
+    const back = () => dance.x.every((v, i) => Math.hypot(v - x[i], dance.y[i] - y[i]) < 1e-5);
+    let repeat = 1;
+    for (dance.step(); !back(); dance.step()) repeat++;
+    assert.equal(repeat, 144);
+    // How Big a Circle Can Hold: a ring of n holds when the turn is below pi / n.
+    for (const angle of [0.3, 0.4, 0.7, 1.3]) for (let n = 2; n <= 12; n++) for (let seed = 1; seed <= 5; seed++) {
+      const ring = WORLDS.friends((a) => a + angle, chance(seed * 31 + n), n);
+      ring.friend = ring.friend.map((_, i) => (i + 1) % n);
+      run(ring, 3000);
+      const early = behind(ring, 0);
+      run(ring, 3000);
+      assert.equal(behind(ring, 0) > 1.3 * early && behind(ring, 0) > 30, angle > Math.PI / n, `${n} people, turn ${angle}`);
+    }
+    const saved = run(WORLDS.friends(foundIn(title, "How Big a Circle Can Hold"), chance(2)), 20000);
+    const reach = (r) => { const [a, b] = middle(r); return r.x.map((v, i) => Math.hypot(v - a, r.y[i] - b)); };
+    assert(Math.max(...reach(saved)) < 25);
+    // The Great Circle.
+    const wheel = WORLDS.friends(foundIn(title, "The Great Circle"), chance(1));
+    const share = () => {               // how many are within a twentieth of the farthest
+      const out = wheel.x.map((v, i) => Math.hypot(v - 200, wheel.y[i] - 200)), far = Math.max(...out);
+      return out.filter((d) => d > 0.95 * far).length;
+    };
+    const rounder = [1000, 9000, 90000].map((t) => { run(wheel, t); return share(); });
+    assert(rounder[0] < rounder[1] && rounder[1] < rounder[2] && rounder[2] > 200);
+    return `${big} larger rings kept growing; ${pairs} rings of two ended about four steps apart. Footprints: repeats every ${repeat}. How Big a Circle Can Hold: below pi / n, for rings of 2 to 12. The Great Circle: ${rounder.join(", then ")} of 300 on the rim`;
   },
 };
 

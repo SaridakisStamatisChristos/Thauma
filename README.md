@@ -112,6 +112,24 @@ facing the same way, are still together after 100,000 steps.
 Checking this law also turned up a fault in the page that could freeze any world at random.
 It is fixed.
 
+**Stamatis**, an eleventh, twelfth and thirteenth time, all with one number in Keep Your
+Friend on the Left:
+
+- **Footprints**, `0`. Everyone gathers, and ends one step behind their friend, so each step
+  lands where the friend just stood. A ring of n takes n steps to come round, and the whole
+  room repeats every 144.
+- **How Big a Circle Can Hold**, `0.4`. A ring of n holds when the number is below π / n.
+  This is known as *cyclic pursuit*. I had bet that there was one number at which rings begin
+  to close. There is one for every size of ring.
+- **The Great Circle**, `Math.PI`. Everyone walks away from their friend, and the crowd
+  becomes a circle that gets rounder for as long as you watch.
+
+He also typed `04`, which is 4 and not 0.4. There nobody meets again.
+
+![Three crowds: people in lines winding into small rings, two polygons one inside the other, and a wide circle crossed by lines](friends.png)
+
+*0 while they are still arriving, then 0.4, then π.*
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

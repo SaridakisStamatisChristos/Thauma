@@ -139,6 +139,22 @@ const LAWS = [
     guess: "Follow the friendships far enough and you always reach a ring of people. A ring of two will spiral inward and meet. A ring of three or more will spiral outward forever, dragging all its followers along in great curved arms.",
     verdict: "Right",
     truth: "Rings of three or more grow without end, and their followers trail behind them. The rings are the closed shapes drawn here. A ring of two does shrink, but the two never meet: they end up circling each other about four steps apart, because nobody here can take half a step.",
+    found: [{
+      by: "Stamatis",
+      name: "Footprints",
+      law: (towardFriend) => towardFriend + 0,
+      truth: "Look straight at your friend and walk. By step 600 everyone has arrived, in three groups that never merge. Then they dance. Each of them ends exactly one step behind their friend, so every step lands on the spot where the friend stood a moment ago. They walk in each other's footprints, round the same path, forever. A ring of 16 needs 16 steps to come round, a ring of 9 needs nine, a pair needs two, so the whole room repeats every 144. The little orange ring is 251 people.",
+    }, {
+      by: "Stamatis",
+      name: "How Big a Circle Can Hold",
+      law: (towardFriend) => towardFriend + 0.4,
+      truth: "He tried 0.7, then 0.4, and there it was. A ring of n people holds together when the number is smaller than pi divided by n. With my 1.3 only pairs hold. With 0.7, rings of up to four. With 0.4, up to seven. The bigger the circle, the more directly its people must look at each other to keep it. Here the 16 and the 9 still drift apart, though the view moves back with them and hides it. Press Another beginning, and there all 300 stay together. Mathematicians call this cyclic pursuit.",
+    }, {
+      by: "Stamatis",
+      name: "The Great Circle",
+      law: (towardFriend) => towardFriend + Math.PI,
+      truth: "Half a turn: everyone walks straight away from the one person they have in mind. The paths soon straighten out, and as all of them walk at the same speed, most of them end up almost equally far from where it began. So 300 people who only wanted to get away draw a circle together. It keeps getting rounder and is never quite finished: after a million steps a few stragglers are still inside. Move Speed to the right.",
+    }],
   },
 ];
 
