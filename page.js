@@ -92,12 +92,33 @@ const PAINT = {
   field(w, view, look) {
     const ground = rgb(look.ground), [up, down] = look.paint.map(rgb);
     const high = ramp([ground, up]), low = ramp([ground, down]);
-    let sum = 0;
-    for (const v of w.now) sum += v * v;
-    const scale = 1.2 + 1.5 * Math.sqrt(sum / w.now.length);
-    tiles(w.size, (x, y) => {
-      const v = w.now[y * w.size + x], t = Math.min(255, 255 * Math.abs(v) / (Math.abs(v) + scale) * 1.6 | 0);
-      return (v > 0 ? high : low)[t];
+    // Colour is height above or below the surroundings, measured against how rough they
+    // are. Otherwise a law that moves much of the pond at once would make large patches
+    // flash, and flashing can hurt people.
+    const s = w.size, r = 10, side = s + 1;
+    if (view.time !== w.time) {
+      view.shade ??= new Float64Array(s * s);
+      view.sums ??= [new Float64Array(side * side), new Float64Array(side * side)];
+      const [one, two] = view.sums;     // of the heights, and of their squares, up to here
+      for (let y = 0; y < s; y++) for (let x = 0, a = 0, b = 0; x < s; x++) {
+        const v = w.now[y * s + x], i = (y + 1) * side + x + 1;
+        one[i] = one[i - side] + (a += v);
+        two[i] = two[i - side] + (b += v * v);
+      }
+      for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+        const top = Math.max(0, y - r) * side, end = Math.min(s, y + r + 1) * side;
+        const l = Math.max(0, x - r), e = Math.min(s, x + r + 1), n = (end - top) / side * (e - l);
+        const mean = (table) => (table[end + e] - table[top + e] - table[end + l] + table[top + l]) / n;
+        const level = mean(one), rough = Math.sqrt(Math.max(0, mean(two) - level * level));
+        const h = w.now[y * s + x] - level;
+        const shade = h / (Math.abs(h) + 1.2 + 1.5 * rough) * 2.2;
+        view.shade[y * s + x] += (shade - view.shade[y * s + x]) * .45;     // and never all at once
+      }
+      view.time = w.time;
+    }
+    tiles(s, (x, y) => {
+      const v = view.shade[y * s + x];
+      return (v > 0 ? high : low)[Math.min(255, 255 * Math.abs(v) | 0)];
     });
   },
   sand(w, view, look) {

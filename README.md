@@ -65,6 +65,17 @@ The nth trip goes one tile deeper than the number of times 2 divides n. The same
 decides every turn of the pen in [Half Remembered](WHY.md). I did not know the two laws
 were related.
 
+**Stamatis**, a fifth time: **The Restless Sea**. In Sine of the Neighbours he wrote
+cosine for sine. The cosine of nothing is one, so nothing can lie still: the whole pond
+moves as one wherever the ripple has not arrived. In the middle a round, petalled flower
+opens, and falls apart at step 75.
+
+His law also showed me a fault in the page. The first time, the whole square flashed, about
+six times a second. Each point is now coloured by its height above or below its surroundings, and
+the colours change gently, which stops that.
+
+![A round flower with petals and rings, in blue and red on a pale pond](sea.png)
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

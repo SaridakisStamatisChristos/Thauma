@@ -71,23 +71,41 @@ const facts = {
     return "symmetric, and the middle grows by one every row, for 800 rows. With a -: it sinks, and the edge grows by 1, 2, 3...";
   },
   "Sine of the Neighbours"() {
-    const w = make("Sine of the Neighbours"), s = w.size;
-    let broke = 0, early = 0, late = 0;
-    for (let t = 1; t <= 2000; t++) {
-      w.step();
-      let gap = 0, tall = 0;
-      for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
-        const v = w.now[y * s + x];
-        tall = Math.max(tall, Math.abs(v));
-        gap = Math.max(gap, Math.abs(v - w.now[x * s + y]), Math.abs(v - w.now[y * s + s - 1 - x]), Math.abs(v - w.now[(s - 1 - y) * s + x]));
+    // The first step at which two points that should be twins differ by over a half.
+    const breaks = (w, each) => {
+      const s = w.size;
+      let broke = 0;
+      for (let t = 1; t <= 2000; t++) {
+        w.step();
+        let gap = 0, tall = 0;
+        for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+          const v = w.now[y * s + x];
+          tall = Math.max(tall, Math.abs(v));
+          gap = Math.max(gap, Math.abs(v - w.now[x * s + y]), Math.abs(v - w.now[y * s + s - 1 - x]), Math.abs(v - w.now[(s - 1 - y) * s + x]));
+        }
+        if (!broke && gap > 0.5) broke = t;
+        each(t, tall);
       }
-      if (!broke && gap > 0.5) broke = t;
-      if (t === 200) early = tall;
-      late = tall;
-    }
+      return broke;
+    };
+    let early = 0, late = 0;
+    const broke = breaks(make("Sine of the Neighbours"), (t, tall) => { if (t === 200) early = tall; late = tall; });
     assert.equal(broke, 86);
     assert(late > 2 * early);
-    return `twins differ by over a half at step ${broke}; tallest wave ${early.toFixed(0)} at step 200, ${late.toFixed(0)} at 2000`;
+    // The Restless Sea: it moves as one wherever the ripple has not arrived.
+    const sea = WORLDS.field(foundIn("Sine of the Neighbours"), chance(1)), s = sea.size, mid = s >> 1;
+    let least = Infinity, most = -Infinity;
+    const fell = breaks(sea, (t) => {
+      if (t > 100) return;
+      const calm = sea.now[0];
+      least = Math.min(least, calm);
+      most = Math.max(most, calm);
+      for (let y = 0; y < s; y++) for (let x = 0; x < s; x++)
+        if (Math.abs(x - mid) + Math.abs(y - mid) > t) assert.equal(sea.now[y * s + x], calm);
+    });
+    assert.equal(fell, 75);
+    assert(least < -1 && most > 1);
+    return `twins differ by over a half at step ${broke}; tallest wave ${early.toFixed(0)} at step 200, ${late.toFixed(0)} at 2000. With a cosine: the calm sea heaves, and it breaks at step ${fell}`;
   },
   "All but One"() {
     const w = make("All but One");

@@ -54,6 +54,12 @@ const LAWS = [
     guess: "A diamond of ripples that turns into a boiling carpet, the same in all four directions. The symmetry will not last: adding four numbers in a different order rounds differently, and chaos will magnify that. I say it visibly breaks before step 200.",
     verdict: "Right",
     truth: "By step 86 two points that should be twins differ by more than a half. The only cause is rounding in the sixteenth digit. What I missed is the circle: a round boiling world sits inside the square-cornered diamond, though nothing in the law knows what round is. And it never calms down. The waves keep getting taller.",
+    found: {
+      by: "Stamatis",
+      name: "The Restless Sea",
+      law: (before, n, e, s, w) => Math.cos(n + e + s + w) - before,
+      truth: "He wrote cosine for sine, and the pond could never lie still again. The sine of nothing is nothing, but the cosine of nothing is one. So the whole sea heaves together, even where the ripple has not arrived. You don't see that here: the colours show height above or below the surroundings, because the first time I drew it the whole square flashed. What you do see is a flower. It opens round and petalled in the middle, like a rose window, and then falls apart: two points that should be twins differ by over a half at step 75, where mine held until 86.",
+    },
   },
   {
     name: "All but One",
