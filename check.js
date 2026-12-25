@@ -23,7 +23,19 @@ const facts = {
     const x = path[50000][0] - 60, tall = [];
     for (let y = 0; y < w.size; y++) if (w.seen[y * w.size + x]) tall.push(y);
     assert.equal(tall.length, 4);
-    return "road from step 4689, one tile east every 19 steps, four tiles wide";
+    // The Counter: at its nth return, the tiles below the start spell n in binary.
+    const c = WORLDS.walker(foundIn("Trade"), chance(1)), start = c.y, home = c.x;
+    for (let n = 1, deepest = 0; n <= 1e5;) {
+      c.step();
+      const down = c.y - start;
+      assert(c.x === home && down >= 0);
+      if (down > deepest) { deepest = down; assert.equal(c.time, 2 ** (down + 1) - down - 2); }
+      if (down) continue;
+      let spelled = 0;
+      for (let k = 1; k <= 30; k++) spelled += c.floor[(start + k) * c.size + home] / 2 * 2 ** (k - 1);
+      assert.equal(spelled, n++);
+    }
+    return "road from step 4689, one tile east every 19 steps, four tiles wide. With a - 2: it counts to 100000 in binary";
   },
   "How Long Was I Away"() {
     const w = make("How Long Was I Away"), path = [];

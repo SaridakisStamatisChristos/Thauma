@@ -46,6 +46,25 @@ This is part of his drawing. It can never be made again.
 
 ![A blue line wandering over a grid, crossing itself](typo.png)
 
+**Stamatis**, a fourth time: **The Counter**. In Trade he changed the + 1 to a - 2. The
+walker goes up and down a single line, and the tiles below the start count in binary: at
+its nth return they spell n.
+
+This needs no long run to believe. The walker only ever faces up (0) or down (2), and the
+tiles only ever hold 0 or 2. There are three things that can happen below the start:
+
+- going down onto a 0, it turns back and leaves a 2: a 0 becomes a 1;
+- going down onto a 2, it goes on, and leaves the 2 as it was;
+- going up onto a 2, it goes on, and leaves a 0: a 1 becomes a 0.
+
+So each trip passes the 1s, sets the first 0, and clears those 1s on the way home. That is
+adding one. The start itself always holds 0, and sends it down again. Tile k is first
+reached at step 2^(k+1) - k - 2.
+
+The nth trip goes one tile deeper than the number of times 2 divides n. The same number
+decides every turn of the pen in [Half Remembered](WHY.md). I did not know the two laws
+were related.
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

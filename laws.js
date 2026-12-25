@@ -11,6 +11,12 @@ const LAWS = [
     guess: "It will tangle itself into a messy blob for a few thousand steps, then fall into a repeating stride and walk away in a straight diagonal road forever. No step here loses information, so it can never be trapped in a loop it was not born in.",
     verdict: "Mostly right",
     truth: "A blob, then a road, and it has not strayed from that road since. But the road is not diagonal. At step 4,689 the walker heads due east and lays a perfect striped ribbon four tiles wide, one tile every 19 steps. All that mess, and what comes out is a flag.",
+    found: {
+      by: "Stamatis",
+      name: "The Counter",
+      law: (me, floor) => [me + floor - 2, me],
+      truth: "He changed the + 1 to a - 2, and the walker learned to count. It only ever goes up and down one line. Call the two colours below the start 0 and 1, and read them as a binary number each time it comes home: 1, 2, 3, 4, 5, without a mistake, forever. It walks down past the 1s, turns the first 0 into a 1, and wipes the 1s to 0 on the way back, which is how you carry by hand. Every new tile takes about twice as long as the last. At the speed this page starts with, 30 tiles take 35 days, and 50 take a hundred thousand years.",
+    },
   },
   {
     name: "How Long Was I Away",
