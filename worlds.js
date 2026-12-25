@@ -14,7 +14,7 @@ function chance(seed) {
 }
 
 const EAST = [0, 1, 0, -1], SOUTH = [-1, 0, 1, 0];      // up, right, down, left
-const turn = (d) => ((Math.trunc(d) % 4) + 4) % 4;
+const turn = (d) => ((Math.trunc(d) % 4) + 4) % 4 || 0;
 
 const WORLDS = {
   // A floor of arrows, all pointing up, and one walker facing up.
@@ -46,7 +46,7 @@ const WORLDS = {
   },
 
   // A row, joined end to end. Everyone moves at once.
-  row(law, random, size = 801) {
+  row(law, random, size = 1601) {
     const w = { size, row: new Float64Array(size), time: 0 };
     w.row[size >> 1] = 1;
     w.step = () => {
@@ -77,27 +77,32 @@ const WORLDS = {
     return w;
   },
 
-  // One step is one grain, and everything that follows until all is quiet.
+  // One step is one fall, or, when all is quiet, one new grain.
   sand(law, random, size = 401) {
-    const w = { size, pile: new Int32Array(size * size), time: 0, falls: 0, over: false };
+    const w = { size, pile: new Int32Array(size * size), time: 0, grains: 0, falls: 0, over: false };
     const middle = (size >> 1) * size + (size >> 1), near = [-size, 1, size, -1];
+    const restless = [];
+    w.at = middle;
     w.step = () => {
-      if (w.over) return;
-      w.pile[middle]++;
       w.time++;
-      const restless = [middle];
-      for (let n = 0; restless.length; n++) {
+      while (restless.length) {
         const i = restless.pop(), give = law(w.pile[i]);
         if (!(give > 0)) continue;
         const x = i % size, y = (i / size) | 0;
-        if (x < 1 || y < 1 || x > size - 2 || y > size - 2 || n > 1e6) { w.over = true; return; }
+        if (x < 1 || y < 1 || x > size - 2 || y > size - 2) { w.over = true; return; }
         let to = i + near[0];
         for (const d of near) if (w.pile[i + d] < w.pile[to]) to = i + d;
         w.pile[i] -= give;
         w.pile[to] += give;
         w.falls++;
+        w.at = to;
         restless.push(i, to);
+        return;
       }
+      w.pile[middle]++;
+      w.grains++;
+      w.at = middle;
+      restless.push(middle);
     };
     return w;
   },
@@ -174,7 +179,7 @@ const WORLDS = {
       w.friend.push((i + 1 + Math.floor(random() * (n - 1))) % n);
     }
     w.step = () => {
-      // Friend on the left means steering to the right of them.
+      // y points down here, so adding to the angle steers to the right of the friend.
       const way = w.friend.map((f, i) => law(Math.atan2(w.y[f] - w.y[i], w.x[f] - w.x[i])));
       way.forEach((a, i) => { w.x[i] += Math.cos(a); w.y[i] += Math.sin(a); });
       w.time++;

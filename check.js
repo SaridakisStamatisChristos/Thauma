@@ -1,0 +1,162 @@
+// Runs every law and checks the facts told in laws.js. Takes a minute or so.
+//     node check.js
+const assert = require("assert");
+const { LAWS } = require("./laws.js");
+const { WORLDS, chance } = require("./worlds.js");
+
+const make = (name, seed = 1, ...rest) => {
+  const l = LAWS.find((l) => l.name === name);
+  return WORLDS[l.kind](l.law, chance(seed), ...rest);
+};
+const run = (w, n) => { for (let i = 0; i < n; i++) w.step(); return w; };
+
+const facts = {
+  "Trade"() {
+    const w = make("Trade", 1, 8192), path = [];
+    while (path.length < 60000) { path.push([w.x, w.y, w.way]); w.step(); }
+    const same = (i) => path[i][0] - path[i - 19][0] === 1 && path[i][1] === path[i - 19][1] && path[i][2] === path[i - 19][2];
+    let i = path.length - 1;
+    while (same(i)) i--;
+    assert.equal(i - 19 + 1, 4689);
+    const x = path[50000][0] - 60, tall = [];
+    for (let y = 0; y < w.size; y++) if (w.seen[y * w.size + x]) tall.push(y);
+    assert.equal(tall.length, 4);
+    return "road from step 4689, one tile east every 19 steps, four tiles wide";
+  },
+  "How Long Was I Away"() {
+    const w = make("How Long Was I Away"), path = [];
+    for (let i = 0; i < 1e6; i++) { path.push(`${w.x},${w.y},${w.way}`); w.step(); }
+    assert.equal(new Set(path.map((p) => p.split(",").slice(0, 2).join())).size, 16);
+    for (let i = 23; i + 4 < path.length; i++) assert.equal(path[i], path[i + 4]);
+    return "16 tiles, the same four from step 23 on";
+  },
+  "Quarrel"() {
+    const w = make("Quarrel"), mid = w.size >> 1;
+    for (let t = 0; t < 800; t++) {
+      assert.equal(w.row[mid], t + 1);
+      for (let i = 1; i <= t; i++) assert.equal(w.row[mid - i], w.row[mid + i]);
+      w.step();
+    }
+    return "symmetric, and the middle grows by one every row, for 800 rows";
+  },
+  "Sine of the Neighbours"() {
+    const w = make("Sine of the Neighbours"), s = w.size;
+    let broke = 0, early = 0, late = 0;
+    for (let t = 1; t <= 2000; t++) {
+      w.step();
+      let gap = 0, tall = 0;
+      for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+        const v = w.now[y * s + x];
+        tall = Math.max(tall, Math.abs(v));
+        gap = Math.max(gap, Math.abs(v - w.now[x * s + y]), Math.abs(v - w.now[y * s + s - 1 - x]), Math.abs(v - w.now[(s - 1 - y) * s + x]));
+      }
+      if (!broke && gap > 0.5) broke = t;
+      if (t === 200) early = tall;
+      late = tall;
+    }
+    assert.equal(broke, 86);
+    assert(late > 2 * early);
+    return `twins differ by over a half at step ${broke}; tallest wave ${early.toFixed(0)} at step 200, ${late.toFixed(0)} at 2000`;
+  },
+  "All but One"() {
+    const w = make("All but One");
+    while (w.grains < 37) w.step();
+    run(w, 50);
+    const a = w.at, before = w.pile.join();
+    w.step();
+    const b = w.at;
+    for (let i = 0; i < 1000; i++) assert.equal((w.step(), w.at), i % 2 ? b : a);
+    run(w, 1);
+    assert.equal(w.pile.join(), before);
+    assert.equal(w.grains, 37);
+    return "the 37th grain passes between the same two tiles, and the world repeats exactly";
+  },
+  "No Going Back"() {
+    const w = run(make("No Going Back"), 10000), n = w.size ** 2;
+    assert(w.changes / n > 0.25);
+    const recolour = (k) => {
+      const v = make("No Going Back", 5), r = chance(6);
+      for (let i = 0; i < n; i++) v.mine[i] = r() * k;
+      return v;
+    };
+    const two = run(recolour(2), 100), three = run(recolour(3), 3000);
+    assert.equal(two.changes, 0);
+    assert(three.changes / n > 0.1);
+    return `${(100 * w.changes / n).toFixed(0)}% still change at round 10000; two colours stop, three do not`;
+  },
+  "Half Remembered"() {
+    const law = LAWS.find((l) => l.name === "Half Remembered").law, N = 1e7;
+    const t = new Uint8Array(N), seen = new Uint8Array(25);
+    seen[12] = seen[7] = 1;
+    let x = 0, y = -1, way = 0;
+    for (let n = 1; n < N; n++) {
+      t[n] = law(t[n - 1], t[n >> 1]) % 4;
+      way = (way + t[n]) % 4;
+      x += [0, 1, 0, -1][way];
+      y += [-1, 0, 1, 0][way];
+      if (Math.abs(x) > 2 || Math.abs(y) > 2) assert.fail("it got out");
+      seen[(y + 2) * 5 + x + 2] = 1;
+    }
+    assert.equal(seen.reduce((a, b) => a + b), 13);
+    for (let p = 1; p < 3000; p++) {
+      let i = 5e6;
+      while (i < 5e6 + 20000 && t[i] === t[i - p]) i++;
+      assert(i < 5e6 + 20000, `it repeats every ${p}`);
+    }
+    const free = WORLDS.pen((last, half) => last + 2 * half + 1, chance(1));
+    run(free, 1e5);
+    assert(Math.abs(free.x.at(-1)) + Math.abs(free.y.at(-1)) > 1e4);
+    return "13 points, never more than 2 from the start, no repeat shorter than 3000, in ten million strokes";
+  },
+  "The Nearest Stranger"() {
+    const w = make("The Nearest Stranger"), since = new Map(), lives = [];
+    const paired = (near) => near.filter((j, i) => near[j] === i).length;
+    let sum = 0;
+    for (let t = 0; t < 4000; t++) {
+      w.step();
+      sum += paired(w.near) / 4000;
+      w.near.forEach((j, i) => {
+        const now = w.near[j] === i, was = since.get(i);
+        if (was && (!now || was[0] !== j)) { lives.push(t - was[1]); since.delete(i); }
+        if (now && !since.has(i)) since.set(i, [j, t]);
+      });
+    }
+    lives.sort((a, b) => a - b);
+    let scattered = 0;
+    for (let k = 0; k < 40; k++) scattered += paired(run(make("The Nearest Stranger", 100 + k), 1).near) / 40;
+    assert(Math.abs(sum - 305) < 5 && Math.abs(scattered - 310) < 8);
+    assert(lives[lives.length >> 1] <= 7);
+    return `${sum.toFixed(0)} in pairs on average, ${scattered.toFixed(0)} when scattered at random; half the pairs last ${lives[lives.length >> 1]} steps or less`;
+  },
+  "Keep Your Friend on the Left"() {
+    let pairs = 0, big = 0;
+    for (let seed = 1; seed <= 8; seed++) {
+      const w = make("Keep Your Friend on the Left", seed);
+      const rings = ringsOf(w.friend);
+      const side = (r) => r.reduce((s, i) => s + Math.hypot(w.x[i] - w.x[w.friend[i]], w.y[i] - w.y[w.friend[i]]), 0) / r.length;
+      run(w, 5000);
+      const at5 = rings.map(side);
+      run(w, 5000);
+      rings.forEach((r, k) => {
+        if (r.length === 2) { assert(side(r) > 3 && side(r) < 5, side(r)); pairs++; }
+        else { assert(side(r) > 1.5 * at5[k]); big++; }
+      });
+    }
+    assert(pairs && big);
+    return `${big} larger rings kept growing; ${pairs} rings of two ended about four steps apart`;
+  },
+};
+
+function ringsOf(friend) {
+  const done = new Set(), rings = [];
+  friend.forEach((_, i) => {
+    for (let k = 0; k < friend.length; k++) i = friend[i];
+    if (done.has(i)) return;
+    const ring = [];
+    for (let j = i; !done.has(j); j = friend[j]) { done.add(j); ring.push(j); }
+    rings.push(ring);
+  });
+  return rings;
+}
+
+for (const { name } of LAWS) console.log(`ok  ${name}: ${facts[name]()}`);
