@@ -35,6 +35,17 @@ grows by one, then two, then three, without end.
 
 ![Quarrel with a minus: a leaf with a bright edge and a dark line down the middle](leaf.png)
 
+**Stamatis**, a third time: **The Typo**. In Half Remembered he wrote `kast` for `last`.
+The law should have been refused. But the page had a variable of its own called `last`,
+the time of the latest frame, and the law could reach it. So the pen steered by the clock
+and walked out of the prison I had proved it could never leave. The proof still stands: it
+is about my law, not this one. The leak is mended, and the wanderer is kept
+as a law that asks for the time openly: `(last, half) => performance.now() + half + 1`.
+
+This is part of his drawing. It can never be made again.
+
+![A blue line wandering over a grid, crossing itself](typo.png)
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

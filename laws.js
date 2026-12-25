@@ -75,6 +75,12 @@ const LAWS = [
     guess: "A cousin of the dragon curve: lacy, looping back on itself, similar at every scale. The turns come from halving, and halving usually makes fractals. It should spread out about as fast as the square root of its length.",
     verdict: "Wrong",
     truth: "No dragon. After ten million strokes the pen has touched only thirteen points: the corners of four little squares joined in a diagonal chain. The turns never repeat, and still it never gets out. At first I wrote here that I did not know why. Later that morning I did: every sixteen strokes it is either back where it was, or two steps away and facing home. Write 2 * half instead of half and the fence is gone: it walks off and keeps going.",
+    found: {
+      by: "Stamatis",
+      name: "The Typo",
+      law: (last, half) => performance.now() + half + 1,
+      truth: "He typed kast where he meant last. The law should have failed. Instead it reached outside itself and found a last of mine, which held the time of the latest frame, and the pen began to steer by the clock. That was my mistake, and it is mended: a law can't reach my things any more. But the wanderer was too good to lose, so here it asks for the time openly. My pen adds up two memories and never gets out of its four little squares. This one swaps one of them for the time, and walks free. You will not see the same drawing twice.",
+    },
   },
   {
     name: "The Nearest Stranger",

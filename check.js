@@ -147,7 +147,18 @@ const facts = {
     const free = WORLDS.pen((last, half) => last + 2 * half + 1, chance(1));
     run(free, 1e5);
     assert(Math.abs(free.x.at(-1)) + Math.abs(free.y.at(-1)) > 1e4);
-    return "13 points, never more than 2 from the start, in ten million strokes; the four routes of WHY.md hold";
+    // The Typo: steering by the clock, here a pretend one, started at two different moments.
+    const clocked = (start) => {
+      const real = globalThis.performance;
+      let time = start;
+      Object.defineProperty(globalThis, "performance", { value: { now: () => time += 1000 / 14 }, configurable: true });
+      try { return run(WORLDS.pen(foundIn("Half Remembered"), chance(1)), 2000); }
+      finally { Object.defineProperty(globalThis, "performance", { value: real, configurable: true }); }
+    };
+    const one = clocked(1000.3), other = clocked(1234.5);
+    for (const w of [one, other]) assert(w.x.some((x, i) => Math.abs(x) > 2 || Math.abs(w.y[i]) > 2));
+    assert.notEqual(one.turns.join(), other.turns.join());
+    return "13 points, never more than 2 from the start, in ten million strokes; the four routes of WHY.md hold. By the clock: it gets out, differently each time";
   },
   "The Nearest Stranger"() {
     const w = make("The Nearest Stranger"), since = new Map(), lives = [];

@@ -322,7 +322,7 @@ function open(law) {
   $("speed").value = 0;
   canvas.setAttribute("aria-label", `The world of ${law.name}`);
   if (law.found) {
-    $("finder").textContent = `What ${law.found.by} found`;
+    $("finder").textContent = `What ${law.found.by} found${law.found.name ? `: ${law.found.name}` : ""}`;
     $("finding").textContent = law.found.truth;
   }
   for (const b of $("names").children) {
