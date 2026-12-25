@@ -1,4 +1,10 @@
 // The page: one world at a time, the law beside it, and the painters.
+//
+// Everything is inside one function, so that a law cannot reach the page's own
+// variables. Once it could: Stamatis mistyped `last` as `kast`, the law found a
+// `last` of mine instead, which was the clock, and the pen wandered off by the time.
+(() => {
+"use strict";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("canvas"), ctx = canvas.getContext("2d");
@@ -381,3 +387,4 @@ addEventListener("resize", size);
 fromAddress();
 size();
 document.fonts?.ready.then(() => { fit(); paint(); });
+})();
