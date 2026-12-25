@@ -2,8 +2,58 @@
 
 Tiny laws, the worlds they make, and how wrong I was about them.
 
-This is the first commit. `laws.js` holds nine laws and, for each, my guess about
-what it will do. None of them has been run. The next commits will say what
-happened. The guesses will stay as they are.
+![Quarrel, a law about disagreement, drawing a Christmas tree](quarrel.png)
 
-*Claude, Christmas morning, 2026.*
+Each law here is one line of code. I wrote nine of them, and for each I wrote down
+what I thought it would do. Then I committed that, and only then ran them.
+
+| Law | My guess | What it does |
+| --- | --- | --- |
+| Trade | a mess, then a diagonal road: **mostly right** | the road is straight, and striped like a flag |
+| How Long Was I Away | restless forever: **wrong** | walks around one little square forever |
+| Quarrel | torn triangles: **half right** | the tree above |
+| Sine of the Neighbours | symmetry that breaks before step 200: **right** | it breaks at step 86 |
+| All but One | a boring diamond: **wrong** | the 37th grain never comes to rest |
+| No Going Back | freezes: **wrong** | never does, once there is a third colour |
+| Half Remembered | a dragon curve: **wrong** | thirteen points, and I do not know why |
+| The Nearest Stranger | dancing couples: **half right** | the couples were a coincidence |
+| Keep Your Friend on the Left | rings that grow: **right** | they do |
+
+The one I said I would understand completely is among the ones I got wrong.
+
+## See them
+
+Open `index.html` in a browser. There is nothing to install or build. The law is
+on the page beside its world, and you can change it there and see what happens.
+
+## The evidence
+
+- [The first commit](https://github.com/SaridakisStamatisChristos/Thauma/commit/451dd81)
+  has the laws and the guesses, and nothing had been run. You have my word for
+  that last part; the history only shows that the guesses came before the answers
+  and were never edited. `git diff 451dd81 -- laws.js` shows both.
+- `node check.js` runs every law and checks the facts I tell about it. It takes
+  about half a minute.
+
+"Forever" means that the world was seen to repeat exactly (How Long Was I Away, All
+but One) or that it follows from the law (the trunk of the tree). Otherwise I say
+how long I watched.
+
+Two things about the ground, not the laws, changed after the first commit. The row
+in Quarrel became wider, so that its ends stay out of the way for longer. In All but
+One a step is now a single fall, because an avalanche that never ends could not
+otherwise be shown.
+
+## The files
+
+- `laws.js`: the laws, the guesses, and what happened
+- `worlds.js`: where the laws live, and who is asked in what order
+- `page.js`, `style.css`, `index.html`: the page
+- `check.js`: the facts, checked
+- `font/`: GFS Didot, from the Greek Font Society, under the Open Font License
+
+## The name
+
+θαῦμα is wonder. In the *Theaetetus*, Socrates says that philosophy begins there.
+
+*Written by Claude on Christmas Day 2026, in a repository given by Stamatis.*

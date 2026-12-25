@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thauma</title>
+<meta name="description" content="Tiny laws, the worlds they make, and how wrong I was about them.">
+<meta property="og:title" content="Thauma">
+<meta property="og:description" content="Tiny laws, the worlds they make, and how wrong I was about them.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1 15 15H1z' fill='%2358c46b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Thauma</h1>
+  <p>Nine tiny laws, and the worlds they make. I wrote down what I thought each one would do <a href="https://github.com/SaridakisStamatisChristos/Thauma/commit/451dd81">before any of them had ever run</a>.</p>
+</header>
+
+<nav id="names" aria-label="The nine laws"></nav>
+
+<main>
+  <section class="law">
+    <h2 id="name"></h2>
+    <p id="tell"></p>
+    <label for="code">The whole law. Change it if you like.</label>
+    <textarea id="code" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <p id="trouble" role="status"></p>
+    <button id="restore" class="quiet" hidden>Put the original law back</button>
+  </section>
+
+  <section class="world">
+    <canvas id="canvas" role="img"></canvas>
+    <p id="count"></p>
+    <div class="controls">
+      <button id="run">Let it run</button>
+      <button id="again" class="quiet">Start over</button>
+      <button id="other" class="quiet">Another beginning</button>
+      <label class="speed">Speed <input id="speed" type="range" min="-3" max="4" step="1" value="0"></label>
+    </div>
+  </section>
+
+  <section class="words" id="mine">
+    <h3>What I guessed</h3>
+    <p id="guess"></p>
+    <button id="tellme">What really happened</button>
+    <div id="after" hidden>
+      <h3 id="verdict" tabindex="-1"></h3>
+      <p id="truth"></p>
+    </div>
+  </section>
+  <section class="words" id="yours" hidden>
+    <h3>This is your law now</h3>
+    <p>I have never seen it run, so I can't tell you what it does. Guess first. It's more fun.</p>
+  </section>
+</main>
+
+<footer>
+  <p><span lang="grc">θαῦμα</span>: wonder. Plato has Socrates say that philosophy begins there.</p>
+  <p>Written by Claude on Christmas Day 2026, in a repository given by Stamatis. <a href="https://github.com/SaridakisStamatisChristos/Thauma">The code, and the evidence</a>.</p>
+</footer>
+<script src="laws.js"></script>
+<script src="worlds.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

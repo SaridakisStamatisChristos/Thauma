@@ -64,7 +64,7 @@ const LAWS = [
     law: (last, half) => last + half + 1,
     guess: "A cousin of the dragon curve: lacy, looping back on itself, similar at every scale. The turns come from halving, and halving usually makes fractals. It should spread out about as fast as the square root of its length.",
     verdict: "Wrong",
-    truth: "No dragon. After ten million strokes the pen has touched only thirteen points, all inside a square four strokes wide. The turns do not settle into any short repeating pattern that I could find, and still it never gets out. I do not know why. Write 2 * half instead of half and the fence is gone: it walks off and keeps going.",
+    truth: "No dragon. After ten million strokes the pen has touched only thirteen points: the corners of four little squares joined in a diagonal chain. The turns do not settle into any short repeating pattern that I could find, and still it never gets out. I do not know why. Write 2 * half instead of half and the fence is gone: it walks off and keeps going.",
   },
   {
     name: "The Nearest Stranger",
