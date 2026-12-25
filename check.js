@@ -10,6 +10,8 @@ const make = (name, seed = 1, ...rest) => {
 };
 const run = (w, n) => { for (let i = 0; i < n; i++) w.step(); return w; };
 
+const foundIn = (name) => LAWS.find((l) => l.name === name).found.law;
+
 const facts = {
   "Trade"() {
     const w = make("Trade", 1, 8192), path = [];
@@ -29,7 +31,7 @@ const facts = {
     assert.equal(new Set(path.map((p) => p.split(",").slice(0, 2).join())).size, 16);
     for (let i = 23; i + 4 < path.length; i++) assert.equal(path[i], path[i + 4]);
     // What Stamatis found: a road, 18 steps for one tile down and one tile left.
-    const free = WORLDS.wanderer(LAWS.find((l) => l.found).found.law, chance(1), 4096), road = [];
+    const free = WORLDS.wanderer(foundIn("How Long Was I Away"), chance(1), 4096), road = [];
     while (!free.over) { road.push([free.x, free.y, free.way]); free.step(); }
     const strides = (i) => road[i][0] - road[i - 18][0] === -1 && road[i][1] - road[i - 18][1] === 1 && road[i][2] === road[i - 18][2];
     assert(!strides(8 + 17));
@@ -44,7 +46,17 @@ const facts = {
       for (let i = 1; i <= t; i++) assert.equal(w.row[mid - i], w.row[mid + i]);
       w.step();
     }
-    return "symmetric, and the middle grows by one every row, for 800 rows";
+    // What Stamatis found: the middle sinks, and the edge grows by one, two, three...
+    const leaf = WORLDS.row(foundIn("Quarrel"), chance(1));
+    for (let t = 0; t < 800; t++) {
+      assert.equal(leaf.row[mid], 1 - t);
+      assert.equal(leaf.row[0], -t);
+      assert.equal(leaf.row[mid - t], leaf.row[mid + t]);
+      if (t) assert.equal(leaf.row[mid + t], 1 + t * (t - 1) / 2);
+      if (t === 100) assert.equal(Math.max(...leaf.row), 4951);
+      leaf.step();
+    }
+    return "symmetric, and the middle grows by one every row, for 800 rows. With a -: it sinks, and the edge grows by 1, 2, 3...";
   },
   "Sine of the Neighbours"() {
     const w = make("Sine of the Neighbours"), s = w.size;

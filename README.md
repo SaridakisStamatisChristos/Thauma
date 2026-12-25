@@ -28,6 +28,13 @@ to a 4. The walker that had been shut in one little square walked straight out, 
 step 8 it was laying a perfect diagonal road. I had promised a diagonal road in Trade
 and been wrong. It was here, one digit away.
 
+**Stamatis**, again, that evening, changed the + in Quarrel to a -, and the Christmas
+tree became a leaf. I had guessed there would be no tree and that the quarrels would stay
+small. The trunk did turn into a shaft that sinks forever, but the edge of the quarrel
+grows by one, then two, then three, without end.
+
+![Quarrel with a minus: a leaf with a bright edge and a dark line down the middle](leaf.png)
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

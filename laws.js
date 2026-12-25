@@ -34,6 +34,11 @@ const LAWS = [
     guess: "Far from the 1 everything agrees and counts upward together. The quarrel spreads from the middle at full speed, as a triangle full of smaller triangles, like Sierpinski's but torn. Perfectly symmetric.",
     verdict: "Half right",
     truth: "The triangle came, at full speed and perfectly symmetric. What I did not see coming was the tree. The two halves are mirror images, so the one in the middle has neighbours who always agree. It alone never quarrels. It just grows by one, every row, and everything around it becomes branches. I ran this for the first time on Christmas morning. Nobody put that tree there.",
+    found: {
+      by: "Stamatis",
+      law: (left, me, right) => left === right ? me - 1 : Math.abs(left - right),
+      truth: "He changed the + to a -, and the tree became a leaf. Agreeing now makes you shrink. The one in the middle still never quarrels, so it sinks by one every row, forever: the thin dark line down the centre, since anything below zero is drawn like the night. The calm crowd outside sinks too, and whoever stands at the edge of the quarrel becomes the difference between the two sides. So the edge grows by one, then two, then three: 1, 2, 4, 7, 11, 16. By row 100 it has reached 4,951. In my law the light was on the one who never quarrelled. In his it is on the border, where the quarrel meets the peace.",
+    },
   },
   {
     name: "Sine of the Neighbours",
