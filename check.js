@@ -1,6 +1,6 @@
 // Runs every law and checks the facts told in laws.js. Takes a minute or so.
 //     node check.js
-//     node check.js --long     also follows The Last Colour to its end, a couple of minutes more
+//     node check.js --long     also follows The Last Colour to its end, and Passing Strangers for longer. A few minutes
 const assert = require("assert");
 const { LAWS } = require("./laws.js");
 const { WORLDS, chance } = require("./worlds.js");
@@ -265,7 +265,28 @@ const facts = {
     for (let k = 0; k < 40; k++) scattered += paired(run(make("The Nearest Stranger", 100 + k), 1).near) / 40;
     assert(Math.abs(sum - 305) < 5 && Math.abs(scattered - 310) < 8);
     assert(lives[lives.length >> 1] <= 7);
-    return `${sum.toFixed(0)} in pairs on average, ${scattered.toFixed(0)} when scattered at random; half the pairs last ${lives[lives.length >> 1]} steps or less`;
+    // Passing Strangers: nobody stays close for a whole lap of the wide circle.
+    const law = foundIn("The Nearest Stranger", "Passing Strangers"), lap = Math.ceil(2 * Math.PI / 0.05);
+    const steps = process.argv.includes("--long") ? 40000 : 5000;
+    const room = WORLDS.flock(law, chance(1)), close = room.x.map(() => 0);
+    const apart = (r, i, j) => {
+      const gap = (a, b) => { const d = Math.abs(a - b); return Math.min(d, r.size - d); };
+      return Math.hypot(gap(r.x[i], r.x[j]), gap(r.y[i], r.y[j]));
+    };
+    let meetings = 0;
+    for (let t = 0; t < steps; t++) {
+      room.step();
+      close.forEach((c, i) => {
+        close[i] = apart(room, i, room.near[i]) < 1 ? c + 1 : 0;
+        if (close[i] === 1) meetings++;
+        assert(close[i] < lap);
+      });
+    }
+    assert(meetings > 1000);
+    const two = WORLDS.flock(law, chance(1), 400, 2);
+    Object.assign(two, { x: [200, 200.5], y: [200, 200], way: [1, 1] });
+    for (let t = 0; t < 1e5; t++) { two.step(); assert(apart(two, 0, 1) < 1); }
+    return `${sum.toFixed(0)} in pairs on average, ${scattered.toFixed(0)} when scattered at random; half the pairs last ${lives[lives.length >> 1]} steps or less. Passing Strangers: in ${steps} steps nobody stayed close for a lap, but two placed together did`;
   },
   "Keep Your Friend on the Left"() {
     let pairs = 0, big = 0;

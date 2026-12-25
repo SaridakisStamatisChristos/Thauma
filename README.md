@@ -98,6 +98,20 @@ the colours change gently, which stops that.
 
 *The same crowd after 10, 100, 1,000, 10,000 and 30,000 rounds.*
 
+**Stamatis**, a tenth time: **Passing Strangers**. In The Nearest Stranger he made "too close"
+mean almost touching, and the usual turn a gentle one. Everyone walks a wide circle, and two
+who meet turn away for a moment and part. I guessed that some pairs would stay together.
+None did, for even one lap, in 40,000 steps.
+
+While two people are close they turn by the same amount, so seen from one of them the other
+moves in a circle, and a circle that enters a border must leave through it. (People move in
+whole steps, so it is not quite impossible: of 20,000 meetings I staged between two people
+alone, one pair never parted in the 400 steps I watched.) Two people placed side by side,
+facing the same way, are still together after 100,000 steps.
+
+Checking this law also turned up a fault in the page that could freeze any world at random.
+It is fixed.
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is
@@ -110,7 +124,7 @@ on the page beside its world, and you can change it there and see what happens.
   that last part; the history only shows that the guesses came before the answers
   and were never edited. `git diff 451dd81 -- laws.js` shows both.
 - `node check.js` runs every law and checks the facts I tell about it. It takes
-  about half a minute.
+  about a minute.
 
 "Forever" means that the world was seen to repeat exactly (How Long Was I Away, All
 but One) or that it follows from the law (the trunk of the tree, and Half Remembered,

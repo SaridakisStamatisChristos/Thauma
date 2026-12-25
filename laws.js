@@ -124,6 +124,12 @@ const LAWS = [
     guess: "Alone, each one walks a small circle. Together they will pair off, and the pairs will roll along like wheels. I expect a restless gas of dancing couples, never settling into a crystal.",
     verdict: "Half right",
     truth: "A restless gas, yes. But the dancing couples are an illusion. About 305 of the 500 are in a pair at any moment, but scatter 500 dots at random and you already get about 310. Half of the pairs last seven steps or less. I saw romance, and it was arithmetic.",
+    found: {
+      by: "Stamatis",
+      name: "Passing Strangers",
+      law: (distance) => distance < 1 ? 0.15 : -0.05,
+      truth: "Everyone walks a wide, calm circle, and turns away only when they almost touch. I thought that two who met while walking the same way would turn together, and stay together. In 40,000 steps not one pair stayed close for a single lap. While two people are close they turn by the same amount, so seen from one of them, the other moves in a small circle, and a circle that comes in through a border goes out through it again. Whoever walks in will walk out, all but once in a very long while. But put two people side by side at the start, facing the same way, and they never part.",
+    },
   },
   {
     name: "Keep Your Friend on the Left",
