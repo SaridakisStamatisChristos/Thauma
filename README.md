@@ -21,6 +21,13 @@ what I thought it would do. Then I committed that, and only then ran them.
 
 The one I said I would understand completely is among the ones I got wrong.
 
+## Found by someone else
+
+**Stamatis**, on the same Christmas morning, changed the last 3 in How Long Was I Away
+to a 4. The walker that had been shut in one little square walked straight out, and by
+step 8 it was laying a perfect diagonal road. I had promised a diagonal road in Trade
+and been wrong. It was here, one digit away.
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

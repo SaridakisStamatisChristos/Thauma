@@ -28,7 +28,14 @@ const facts = {
     for (let i = 0; i < 1e6; i++) { path.push(`${w.x},${w.y},${w.way}`); w.step(); }
     assert.equal(new Set(path.map((p) => p.split(",").slice(0, 2).join())).size, 16);
     for (let i = 23; i + 4 < path.length; i++) assert.equal(path[i], path[i + 4]);
-    return "16 tiles, the same four from step 23 on";
+    // What Stamatis found: a road, 18 steps for one tile down and one tile left.
+    const free = WORLDS.wanderer(LAWS.find((l) => l.found).found.law, chance(1), 4096), road = [];
+    while (!free.over) { road.push([free.x, free.y, free.way]); free.step(); }
+    const strides = (i) => road[i][0] - road[i - 18][0] === -1 && road[i][1] - road[i - 18][1] === 1 && road[i][2] === road[i - 18][2];
+    assert(!strides(8 + 17));
+    for (let i = 8 + 18; i < road.length; i++) assert(strides(i));
+    assert(road.length > 36000);
+    return "16 tiles, the same four from step 23 on. With a 4: a diagonal road from step 8";
   },
   "Quarrel"() {
     const w = make("Quarrel"), mid = w.size >> 1;

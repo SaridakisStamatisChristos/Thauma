@@ -284,6 +284,12 @@ function own(changed) {
   $("mine").hidden = changed;
   $("yours").hidden = !changed;
   $("restore").hidden = !changed;
+  const { found } = now.law, squeeze = (s) => s.replace(/\s+/g, "");
+  const known = found && squeeze($("code").value) === squeeze(found.law.toString());
+  $("whose").textContent = known ? `This is the law ${found.by} found` : "This is your law now";
+  $("unseen").textContent = known ? found.truth
+    : "I have never seen it run, so I can't tell you what it does. Guess first. It's more fun.";
+  $("found").hidden = changed || $("after").hidden || !now.law.found;
 }
 
 function open(law) {
@@ -309,7 +315,10 @@ function open(law) {
   $("other").hidden = !["crowd", "flock", "friends"].includes(law.kind);
   $("speed").value = 0;
   canvas.setAttribute("aria-label", `The world of ${law.name}`);
-  own(false);
+  if (law.found) {
+    $("finder").textContent = `What ${law.found.by} found`;
+    $("finding").textContent = law.found.truth;
+  }
   for (const b of $("names").children) {
     if (b.textContent === law.name) {
       b.setAttribute("aria-current", "true");
@@ -318,6 +327,7 @@ function open(law) {
     } else b.removeAttribute("aria-current");
   }
   begin(law, law.law, 1);
+  own(false);
   fit();
 }
 
@@ -353,7 +363,17 @@ $("restore").onclick = () => open(now.law);
 $("run").onclick = () => play(!now.running);
 $("again").onclick = () => { begin(); play(true); };
 $("other").onclick = () => { begin(now.law, now.code, now.seed + 1); play(true); };
-$("tellme").onclick = () => { $("after").hidden = false; $("tellme").hidden = true; $("verdict").focus(); };
+$("tellme").onclick = () => { $("after").hidden = false; $("tellme").hidden = true; own(false); $("verdict").focus(); };
+$("try").onclick = () => {
+  const { found } = now.law;
+  $("code").value = spread(found);
+  $("trouble").textContent = "";
+  own(true);
+  begin(now.law, found.law);
+  play(true);
+  fit();
+  canvas.scrollIntoView({ block: "center" });
+};
 
 const fromAddress = () => open(LAWS.find((l) => "#" + slug(l) === location.hash) ?? LAWS[2]);
 addEventListener("hashchange", fromAddress);

@@ -20,6 +20,11 @@ const LAWS = [
     guess: "Memory should make it restless. I expect a growing, roughly round patch with no road out of it, and no pattern I could name. It will still be inside its own patch after a million steps.",
     verdict: "Wrong",
     truth: "It covers sixteen tiles, and by step 23 it is walking around one little square forever. Four steps around, so it is always away for exactly four, so it always gets the same answer, so it always makes the same turn. I thought memory would make it restless. It asked one question, liked the answer, and never left.",
+    found: {
+      by: "Stamatis",
+      law: (away) => away === undefined ? 1 : away % 4 === 2 ? 1 : 4,
+      truth: "He changed the last 3 to a 4, and the prisoner walked free. Three quarter turns to the right is a left turn, and it was that left turn that kept the walker on its little square. Four is a full circle, so it goes straight on. By step 8 it has found an 18-step dance that carries it one tile down and one tile left, and it repeats that along a perfect diagonal road. I had promised a diagonal road in Trade. It was here, one digit away.",
+    },
   },
   {
     name: "Quarrel",

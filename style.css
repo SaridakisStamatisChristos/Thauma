@@ -11,7 +11,7 @@ body {
   font: 1.125rem/1.5 "Didot GFS", Didot, Georgia, serif;
   color: var(--ink);
 }
-html { background: var(--ground); transition: background-color .5s; -webkit-text-size-adjust: 100%; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p { margin: 0; font-weight: 400; }
 a { color: inherit; text-underline-offset: .18em; }
 
@@ -68,4 +68,3 @@ footer { margin-top: clamp(2.5rem, 6vw, 5rem); font-size: 1rem; }
   nav button { white-space: nowrap; min-height: 2.75rem; }
   canvas { max-width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { html { transition: none; } }
