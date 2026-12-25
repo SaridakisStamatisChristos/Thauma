@@ -257,13 +257,13 @@ function buttons() {
 function play(on) {
   now.running = on;
   buttons();
-  if (on) { last = performance.now(); requestAnimationFrame(frame); }
+  cancelAnimationFrame(coming);         // never two of these at once
+  if (on) { last = performance.now(); coming = requestAnimationFrame(frame); }
 }
 
-let last = 0, asked = 0;
+let last = 0, coming = 0, asked = 0;
 function frame(t) {
-  if (!now.running || frame.busy === t) return;
-  frame.busy = t;                       // two requests in one frame are one frame
+  if (!now.running) return;
   const spent = Math.min(.1, Math.max(0, t - last) / 1000);
   last = t;
   now.owed += spent * now.look.pace * 2 ** (1.5 * $("speed").value);
@@ -279,7 +279,7 @@ function frame(t) {
     return trouble(e);
   }
   if (now.world.over) return play(false);
-  requestAnimationFrame(frame);
+  coming = requestAnimationFrame(frame);
 }
 
 function trouble(e) {
