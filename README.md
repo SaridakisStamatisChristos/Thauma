@@ -76,6 +76,14 @@ the colours change gently, which stops that.
 
 ![A round flower with petals and rings, in blue and red on a pale pond](sea.png)
 
+**Stamatis**, a sixth and a seventh time, both in All but One, and opposites:
+
+- **The Nothing**, `pile > 3 ? pile + 1 : 1`. Nobody may keep even a single grain. The first
+  one walks north off the map, no second one ever falls, and the world is empty.
+- **The Tower**, `pile > 3 ? pile - 11 : 0`. Every tile fills to eleven and then passes one
+  grain on. A tower three tiles wide grows north, one floor for every 33 grains, forever.
+  It is the only one of the three in which every grain finds a place to rest.
+
 ## See them
 
 Open `index.html` in a browser. There is nothing to install or build. The law is

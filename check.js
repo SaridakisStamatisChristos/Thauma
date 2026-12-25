@@ -10,7 +10,7 @@ const make = (name, seed = 1, ...rest) => {
 };
 const run = (w, n) => { for (let i = 0; i < n; i++) w.step(); return w; };
 
-const foundIn = (name) => LAWS.find((l) => l.name === name).found.law;
+const foundIn = (name, title) => [LAWS.find((l) => l.name === name).found].flat().find((f) => f.name === title).law;
 
 const facts = {
   "Trade"() {
@@ -24,7 +24,7 @@ const facts = {
     for (let y = 0; y < w.size; y++) if (w.seen[y * w.size + x]) tall.push(y);
     assert.equal(tall.length, 4);
     // The Counter: at its nth return, the tiles below the start spell n in binary.
-    const c = WORLDS.walker(foundIn("Trade"), chance(1)), start = c.y, home = c.x;
+    const c = WORLDS.walker(foundIn("Trade", "The Counter"), chance(1)), start = c.y, home = c.x;
     for (let n = 1, deepest = 0; n <= 1e5;) {
       c.step();
       const down = c.y - start;
@@ -93,7 +93,7 @@ const facts = {
     assert.equal(broke, 86);
     assert(late > 2 * early);
     // The Restless Sea: it moves as one wherever the ripple has not arrived.
-    const sea = WORLDS.field(foundIn("Sine of the Neighbours"), chance(1)), s = sea.size, mid = s >> 1;
+    const sea = WORLDS.field(foundIn("Sine of the Neighbours", "The Restless Sea"), chance(1)), s = sea.size, mid = s >> 1;
     let least = Infinity, most = -Infinity;
     const fell = breaks(sea, (t) => {
       if (t > 100) return;
@@ -118,7 +118,30 @@ const facts = {
     run(w, 1);
     assert.equal(w.pile.join(), before);
     assert.equal(w.grains, 37);
-    return "the 37th grain passes between the same two tiles, and the world repeats exactly";
+    // The Nothing: one grain, always going north, and nothing anywhere else.
+    const none = WORLDS.sand(foundIn("All but One", "The Nothing"), chance(1)), s = none.size, start = none.at;
+    none.step();
+    for (none.step(); !none.over; none.step()) {
+      assert.equal(none.at, start - none.falls * s);
+      assert(none.pile[none.at] === 1 && none.pile.reduce((a, b) => a + Math.abs(b)) === 1);
+    }
+    assert.equal(none.grains, 1);
+    // The Tower: 55 grains make a plus sign, and every 33 more make one more floor.
+    const tower = WORLDS.sand(foundIn("All but One", "The Tower"), chance(1));
+    let floors = 0;
+    while (!tower.over && floors < 100) {
+      const settled = tower.grains;
+      tower.step();
+      if (tower.grains === settled || settled !== 55 + 33 * floors) continue;
+      for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+        const up = (s >> 1) - y, side = Math.abs(x - (s >> 1)), extra = x === s >> 1 && up === 0 ? 1 : 0;    // the grain that just fell
+        const wall = side === 0 ? up >= -1 && up <= floors + 1 : side === 1 && up >= 0 && up <= floors;
+        assert.equal(tower.pile[y * s + x], (wall ? 11 : 0) + extra);
+      }
+      floors++;
+    }
+    assert.equal(floors, 100);
+    return "the 37th grain passes between the same two tiles, and the world repeats exactly. The Nothing: one grain, gone north. The Tower: 100 floors, 33 grains each";
   },
   "No Going Back"() {
     const w = run(make("No Going Back"), 10000), n = w.size ** 2;
@@ -182,7 +205,7 @@ const facts = {
       const real = globalThis.performance;
       let time = start;
       Object.defineProperty(globalThis, "performance", { value: { now: () => time += 1000 / 14 }, configurable: true });
-      try { return run(WORLDS.pen(foundIn("Half Remembered"), chance(1)), 2000); }
+      try { return run(WORLDS.pen(foundIn("Half Remembered", "The Typo"), chance(1)), 2000); }
       finally { Object.defineProperty(globalThis, "performance", { value: real, configurable: true }); }
     };
     const one = clocked(1000.3), other = clocked(1234.5);

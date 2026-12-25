@@ -69,6 +69,17 @@ const LAWS = [
     guess: "A solid diamond, a little heavy toward the north because of the ties. Inside it, a calm checkerboard. Pretty, and a bit boring. This is the one I expect to understand completely.",
     verdict: "Wrong",
     truth: "This is the one I said I would understand completely. It takes 36 grains quietly. The 37th never comes to rest. It arrives in a corridor walled in by threes, and three grains pass back and forth between the same two tiles forever, because each time the other tile is the poorest one around. No diamond. No second avalanche. The 38th grain is still waiting.",
+    found: [{
+      by: "Stamatis",
+      name: "The Nothing",
+      law: (pile) => pile > 3 ? pile + 1 : 1,
+      truth: "Here even a tile with a single grain must give it away. So one grain falls, and nobody is ever allowed to keep it. It hops north, tile after tile, and walks off the map. No second grain comes, because a grain falls only when all is quiet, and it never was. In my law the 37th grain never rests. Here it is the first. It is the only world on this page that ends with nothing in it.",
+    }, {
+      by: "Stamatis",
+      name: "The Tower",
+      law: (pile) => pile > 3 ? pile - 11 : 0,
+      truth: "Here a tile keeps everything until it holds twelve, then passes one grain on and stays at eleven. First a plus sign fills up. After that all the neighbours are equal, ties go north, and every new grain climbs the middle to the top. What grows is a tower, three tiles wide, one more floor for every 33 grains, forever. It is slow, because each grain has to climb the whole of it. But every one of them finds a home. Move Speed to the right for this one.",
+    }],
   },
   {
     name: "No Going Back",

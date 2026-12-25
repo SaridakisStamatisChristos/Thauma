@@ -55,6 +55,7 @@ input[type=range] { width: 8rem; height: 2.75rem; accent-color: var(--mark); }
 h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: .3rem; }
 #tellme { margin-top: 1rem; }
 #after { margin-top: 1.5rem; }
+#found button { margin-bottom: 1rem; }
 #verdict { color: var(--mark); outline: none; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
 [hidden] { display: none !important; }

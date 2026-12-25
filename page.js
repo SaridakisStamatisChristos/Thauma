@@ -307,16 +307,29 @@ function size() {
   fit();
 }
 
+const finds = (law) => [law.found ?? []].flat();        // what other people found, if anything
+
+function watch(found) {
+  $("code").value = spread(found);
+  $("trouble").textContent = "";
+  own(true);
+  begin(now.law, found.law);
+  play(true);
+  fit();
+  canvas.scrollIntoView({ block: "center" });
+}
+
 function own(changed) {
   $("mine").hidden = changed;
   $("yours").hidden = !changed;
   $("restore").hidden = !changed;
-  const { found } = now.law, squeeze = (s) => s.replace(/\s+/g, "");
-  const known = found && squeeze($("code").value) === squeeze(found.law.toString());
-  $("whose").textContent = known ? `This is the law ${found.by} found` : "This is your law now";
-  $("unseen").textContent = known ? found.truth
-    : "I have never seen it run, so I can't tell you what it does. Guess first. It's more fun.";
   $("found").hidden = changed || $("after").hidden || !now.law.found;
+  const squeeze = (s) => s.replace(/\s+/g, "");
+  const known = finds(now.law).find((f) => squeeze($("code").value) === squeeze(f.law.toString()));
+  $("whose").textContent = !known ? "This is your law now"
+    : known.name ? `This is ${known.name}, found by ${known.by}` : `This is the law ${known.by} found`;
+  $("unseen").textContent = known ? known.truth
+    : "I have never seen it run, so I can't tell you what it does. Guess first. It's more fun.";
 }
 
 function open(law) {
@@ -342,10 +355,15 @@ function open(law) {
   $("other").hidden = !["crowd", "flock", "friends"].includes(law.kind);
   $("speed").value = 0;
   canvas.setAttribute("aria-label", `The world of ${law.name}`);
-  if (law.found) {
-    $("finder").textContent = `What ${law.found.by} found${law.found.name ? `: ${law.found.name}` : ""}`;
-    $("finding").textContent = law.found.truth;
-  }
+  $("found").replaceChildren(...finds(law).flatMap((f) => {
+    const title = document.createElement("h3"), text = document.createElement("p"), button = document.createElement("button");
+    title.textContent = `What ${f.by} found${f.name ? `: ${f.name}` : ""}`;
+    text.textContent = f.truth;
+    button.textContent = "Watch it";
+    button.className = "quiet";
+    button.onclick = () => watch(f);
+    return [title, text, button];
+  }));
   for (const b of $("names").children) {
     if (b.textContent === law.name) {
       b.setAttribute("aria-current", "true");
@@ -391,16 +409,6 @@ $("run").onclick = () => play(!now.running);
 $("again").onclick = () => { begin(); play(true); };
 $("other").onclick = () => { begin(now.law, now.code, now.seed + 1); play(true); };
 $("tellme").onclick = () => { $("after").hidden = false; $("tellme").hidden = true; own(false); $("verdict").focus(); };
-$("try").onclick = () => {
-  const { found } = now.law;
-  $("code").value = spread(found);
-  $("trouble").textContent = "";
-  own(true);
-  begin(now.law, found.law);
-  play(true);
-  fit();
-  canvas.scrollIntoView({ block: "center" });
-};
 
 const fromAddress = () => open(LAWS.find((l) => "#" + slug(l) === location.hash) ?? LAWS[2]);
 addEventListener("hashchange", fromAddress);
